@@ -8,7 +8,7 @@ Este documento es el registro oficial de versiones del sistema **Food Safety (Pl
 
 | Sistema | Versión Actual | Última Actualización | Estado |
 | :--- | :---: | :---: | :---: |
-| **Food Safety · Hotel Guadiana** | **`v1.0.0`** | **27/10/2026** | **Operativo** |
+| **Food Safety · Hotel Guadiana** | **`v1.0.1`** | **29/11/2026** | **Operativo** |
 
 > ⚠️ **Regla de Mantenimiento (Versión Única Global):**  
 > Existe **una única versión para todo el sistema**.  
@@ -40,6 +40,9 @@ Todos los módulos comparten la misma versión global del sistema:
 ---
 
 ## 📝 Historial Detallado de Versiones
+
+### [v1.0.1] - 29/11/2026
+- **Módulo Base de Datos & Supabase** ([`supabase/schema.sql`](supabase/schema.sql)): Añadidos los permisos `GRANT USAGE ON SCHEMA public` y `GRANT SELECT, INSERT, UPDATE, DELETE` para el rol `authenticated` (y `GRANT USAGE, SELECT` en secuencias) para evitar errores `403` (`42501 permission denied`) en proyectos nuevos de Supabase.
 
 ### [v1.0.0] - 27/10/2026
 - **Línea Base del Sistema (Versión Única Global)**:

@@ -383,3 +383,8 @@ DROP POLICY IF EXISTS "reports_insert_authenticated" ON public.generated_reports
 CREATE POLICY "reports_insert_authenticated" ON public.generated_reports
   FOR INSERT TO authenticated
   WITH CHECK (true);
+
+-- Permisos de acceso para roles de Supabase (necesario para evitar 403 en PostgREST)
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
