@@ -8,7 +8,7 @@ Este documento es el registro oficial de versiones del sistema **Food Safety (Pl
 
 | Sistema | Versión Actual | Última Actualización | Estado |
 | :--- | :---: | :---: | :---: |
-| **Food Safety · Hotel Guadiana** | **`v1.0.1`** | **29/11/2026** | **Operativo** |
+| **Food Safety · Hotel Guadiana** | **`v1.2.0`** | **29/11/2026** | **Operativo** |
 
 > ⚠️ **Regla de Mantenimiento (Versión Única Global):**  
 > Existe **una única versión para todo el sistema**.  
@@ -26,6 +26,7 @@ Todos los módulos comparten la misma versión global del sistema:
 | Módulo | Archivos Principales | Responsabilidad / Descripción |
 | :--- | :--- | :--- |
 | **Núcleo & Autenticación** | [`src/App.tsx`](file:///c:/Users/comun/Documents/GitHub/Guadiana-Food-Safety/src/App.tsx), [`src/main.tsx`](file:///c:/Users/comun/Documents/GitHub/Guadiana-Food-Safety/src/main.tsx) | Control de sesión con Supabase Auth, control de acceso por roles (RBAC) y notificaciones toast. |
+| **Menú Diario Bilingüe** | [`src/components/DailyMenuPanel.tsx`](file:///c:/Users/comun/Documents/GitHub/Guadiana-Food-Safety/src/components/DailyMenuPanel.tsx) | Diseño, gestión y exportación a PDF de cartas diarias bilingües (ES/EN) con enlace al catálogo y alérgenos. |
 | **Estructura y Navegación** | [`src/components/Layout.tsx`](file:///c:/Users/comun/Documents/GitHub/Guadiana-Food-Safety/src/components/Layout.tsx) | Navegación lateral, cabecera corporativa, perfil de usuario activo y responsive layout. |
 | **Panel de Inicio (Dashboard)** | [`src/components/Dashboard.tsx`](file:///c:/Users/comun/Documents/GitHub/Guadiana-Food-Safety/src/components/Dashboard.tsx) | Indicadores clave (KPIs), métricas de alérgenos, proveedores y tareas sanitarias. |
 | **Catálogo de Alérgenos & Platos** | [`src/components/FoodItemsTable.tsx`](file:///c:/Users/comun/Documents/GitHub/Guadiana-Food-Safety/src/components/FoodItemsTable.tsx), [`src/components/FoodItemForm.tsx`](file:///c:/Users/comun/Documents/GitHub/Guadiana-Food-Safety/src/components/FoodItemForm.tsx), [`src/utils/allergens.ts`](file:///c:/Users/comun/Documents/GitHub/Guadiana-Food-Safety/src/utils/allergens.ts) | Fichas de elaboraciones, declaración de los 14 alérgenos oficiales y trazas, filtros y estados de validación. |
@@ -40,6 +41,17 @@ Todos los módulos comparten la misma versión global del sistema:
 ---
 
 ## 📝 Historial Detallado de Versiones
+
+### [v1.2.0] - 29/11/2026
+- **Soporte Multi-Hotel en Menú Diario** ([`src/components/DailyMenuPanel.tsx`](src/components/DailyMenuPanel.tsx), [`src/components/Layout.tsx`](src/components/Layout.tsx), [`src/styles/app.css`](src/styles/app.css), [`supabase/schema.sql`](supabase/schema.sql)):
+  - Añadido selector de hotel para crear y guardar cartas independientes para **Hotel Guadiana** y **Cumbria Spa & Hotel**.
+  - Añadida estética diferenciada para **Cumbria Spa & Hotel** (`.theme-cumbria`) en la vista previa e impresión PDF, y columna `hotel` en `public.daily_menus`.
+
+### [v1.1.0] - 12/12/2026
+- **Nuevo Módulo Menú Diario Bilingüe** ([`src/components/DailyMenuPanel.tsx`](src/components/DailyMenuPanel.tsx), [`src/components/Layout.tsx`](src/components/Layout.tsx), [`src/App.tsx`](src/App.tsx), [`src/utils/allergens.ts`](src/utils/allergens.ts), [`src/styles/app.css`](src/styles/app.css), [`supabase/schema.sql`](supabase/schema.sql)):
+  - Añadida nueva sección **Menú Diario** manteniendo el catálogo y módulos de Food Safety existentes.
+  - Editor bilingüe (**Español / Inglés**) con secciones personalizables, importación rápida de platos y alérgenos desde el catálogo, duplicación para el día actual y guardado en Supabase (`public.daily_menus`).
+  - Vista previa en tiempo real e impresión/exportación a PDF con diseño corporativo del Hotel Guadiana y leyenda de alérgenos bilingüe.
 
 ### [v1.0.1] - 29/11/2026
 - **Módulo Base de Datos & Supabase** ([`supabase/schema.sql`](supabase/schema.sql)): Añadidos los permisos `GRANT USAGE ON SCHEMA public` y `GRANT SELECT, INSERT, UPDATE, DELETE` para el rol `authenticated` (y `GRANT USAGE, SELECT` en secuencias) para evitar errores `403` (`42501 permission denied`) en proyectos nuevos de Supabase.

@@ -1074,4 +1074,565 @@ tr:hover td {
     font-weight: bold;
     text-decoration: underline;
   }
+
+  /* Printable Daily Menu Card */
+  .daily-menu-grid {
+    display: block !important;
+  }
+
+  .daily-menu-preview-wrapper {
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  .menu-card-sheet {
+    box-shadow: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 12mm !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* =====================================================================
+   Daily Menu Workspace & Printable Hotel Guadiana Card
+   ===================================================================== */
+.daily-menu-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.daily-menu-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+}
+
+.daily-menu-toolbar-left,
+.daily-menu-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.daily-menu-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-primary);
+}
+
+.daily-menu-select-wrap .form-select {
+  min-width: 240px;
+}
+
+.view-mode-pills {
+  display: inline-flex;
+  background: var(--color-bg-main);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 2px;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pill-btn.active {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.daily-menu-grid {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+
+.daily-menu-grid.mode-split {
+  grid-template-columns: minmax(380px, 1.05fr) minmax(360px, 0.95fr);
+}
+
+.daily-menu-grid.mode-edit,
+.daily-menu-grid.mode-preview {
+  grid-template-columns: 1fr;
+}
+
+.daily-menu-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lang-toggle-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-primary);
+}
+
+.menu-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.checkbox-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--color-text-main);
+  cursor: pointer;
+}
+
+.menu-section-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.menu-section-titles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  flex: 1;
+}
+
+.menu-section-titles .form-input {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.menu-section-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.menu-dishes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-dish-row {
+  background: var(--color-bg-main);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-dish-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.input-subtle {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.menu-dish-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dish-allergen-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--color-border);
+}
+
+.allergen-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: #ffffff;
+  color: var(--color-text-main);
+  cursor: pointer;
+}
+
+.allergen-chip-btn.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.menu-section-add-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.catalog-picker-box {
+  background: #ffffff;
+  border: 1px solid var(--color-secondary);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.catalog-picker-results {
+  max-height: 210px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.catalog-picker-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  padding: 7px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-bg-main);
+  cursor: pointer;
+  font-size: 0.84rem;
+}
+
+.catalog-picker-item:hover {
+  border-color: var(--color-primary);
+  background: #eef5f0;
+}
+
+.catalog-picker-codes {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.catalog-empty {
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+  padding: 8px;
+  margin: 0;
+}
+
+/* Luxury Printable Menu Card */
+.daily-menu-preview-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.menu-card-sheet {
+  width: 100%;
+  max-width: 720px;
+  background: #fdfcf8;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  color: #1e2a22;
+}
+
+.menu-card-sheet.theme-cumbria {
+  background: #f9fbfb;
+  color: #1a2830;
+}
+
+.menu-card-sheet.theme-cumbria .menu-card-inner-border {
+  border-color: #184e59;
+  outline-color: #b8985a;
+}
+
+.menu-card-sheet.theme-cumbria .menu-card-title,
+.menu-card-sheet.theme-cumbria .menu-card-section-heading h3,
+.menu-card-sheet.theme-cumbria .menu-card-date,
+.menu-card-sheet.theme-cumbria .legend-title,
+.menu-card-sheet.theme-cumbria .legend-item strong {
+  color: #184e59;
+}
+
+.menu-card-sheet.theme-cumbria .menu-card-price-box,
+.menu-card-sheet.theme-cumbria .dish-allergen-dot {
+  background: #184e59;
+}
+
+.menu-card-inner-border {
+  border: 2px solid var(--color-primary);
+  outline: 1px solid var(--color-secondary);
+  outline-offset: -7px;
+  padding: 32px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.menu-card-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.menu-card-brand {
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  font-weight: 600;
+  color: var(--color-secondary-hover);
+}
+
+.menu-card-ornament {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-secondary);
+  margin: 2px 0;
+}
+
+.menu-card-ornament span {
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: var(--color-secondary);
+}
+
+.menu-card-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.menu-card-title-en {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--color-secondary-hover);
+  margin: 0;
+}
+
+.menu-card-subtitle {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.menu-card-date {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--color-primary);
+  text-transform: capitalize;
+  padding: 4px 14px;
+  border-top: 1px solid rgba(197, 160, 89, 0.45);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.45);
+}
+
+.dot-sep {
+  margin: 0 7px;
+  color: var(--color-secondary);
+}
+
+.menu-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.menu-card-section {
+  text-align: center;
+}
+
+.menu-card-section-heading {
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.5);
+  padding-bottom: 5px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.menu-card-section-heading h3 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  color: var(--color-primary);
+  margin: 0;
+}
+
+.menu-card-section-heading .section-en {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--color-secondary-hover);
+}
+
+.menu-card-dishes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-card-dish {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.dish-main-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.dish-name-es {
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--color-text-main);
+}
+
+.dish-name-en {
+  font-size: 0.86rem;
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.dish-descriptions {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  max-width: 520px;
+}
+
+.dish-allergen-badges {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.dish-allergen-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.menu-card-footer {
+  border-top: 1px solid rgba(197, 160, 89, 0.55);
+  padding-top: 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-card-price-box {
+  display: inline-block;
+  padding: 6px 22px;
+  border: 1.5px solid var(--color-secondary);
+  background: var(--color-primary);
+  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.menu-card-includes p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text-main);
+}
+
+.menu-card-includes .includes-en {
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.menu-card-allergen-legend {
+  width: 100%;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(13, 56, 34, 0.25);
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+.legend-title {
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 12px;
+}
+
+.legend-item strong {
+  color: var(--color-primary);
+}
+
+@media (max-width: 1024px) {
+  .daily-menu-grid.mode-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .menu-form-grid,
+  .menu-section-titles,
+  .menu-dish-inputs {
+    grid-template-columns: 1fr;
+  }
 }

@@ -10,6 +10,7 @@ import { TasksPanel } from './components/TasksPanel';
 import { ImportExportPanel } from './components/ImportExportPanel';
 import { UsersPanel } from './components/UsersPanel';
 import { AuditPanel } from './components/AuditPanel';
+import { DailyMenuPanel } from './components/DailyMenuPanel';
 import { ShieldAlert, LogIn, UserPlus, RefreshCw } from 'lucide-react';
 
 interface Toast {
@@ -498,6 +499,15 @@ function App() {
             onViewTasks={() => setActiveView('tasks')}
             onViewUsers={() => setActiveView('users')}
             profileRole={profile.role}
+          />
+        );
+      case 'daily-menu':
+        return (
+          <DailyMenuPanel
+            foodItems={foodItems}
+            userRole={profile.role}
+            currentUserId={session.user.id}
+            addToast={addToast}
           />
         );
       case 'items':

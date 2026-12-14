@@ -384,6 +384,62 @@ CREATE POLICY "reports_insert_authenticated" ON public.generated_reports
   FOR INSERT TO authenticated
   WITH CHECK (true);
 
+-- ---------------------------------------------------------------------
+-- 7. TABLA: daily_menus (Menú Diario Bilingüe)
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS public.daily_menus (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  hotel text NOT NULL DEFAULT 'Hotel Guadiana',
+  menu_date date NOT NULL DEFAULT CURRENT_DATE,
+  title_es text NOT NULL DEFAULT 'Menú del Día',
+  title_en text NOT NULL DEFAULT 'Daily Menu',
+  subtitle_es text DEFAULT 'Restaurante Hotel Guadiana',
+  subtitle_en text DEFAULT 'Hotel Guadiana Restaurant',
+  price text DEFAULT '',
+  includes_es text DEFAULT 'Incluye pan, agua o copa de vino y postre o café',
+  includes_en text DEFAULT 'Includes bread, water or glass of wine and dessert or coffee',
+  show_allergens boolean DEFAULT true,
+  language_mode text DEFAULT 'bilingual',
+  sections jsonb NOT NULL DEFAULT '[]'::jsonb,
+  notes text DEFAULT '',
+  created_by uuid REFERENCES auth.users(id) ON DELETE SET NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+DROP TRIGGER IF EXISTS trg_daily_menus_updated_at ON public.daily_menus;
+CREATE TRIGGER trg_daily_menus_updated_at
+  BEFORE UPDATE ON public.daily_menus
+  FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
+
+DROP TRIGGER IF EXISTS audit_daily_menus ON public.daily_menus;
+CREATE TRIGGER audit_daily_menus
+  AFTER INSERT OR UPDATE OR DELETE ON public.daily_menus
+  FOR EACH ROW EXECUTE FUNCTION public.log_audit_event();
+
+ALTER TABLE public.daily_menus ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "daily_menus_select_all" ON public.daily_menus;
+CREATE POLICY "daily_menus_select_all" ON public.daily_menus
+  FOR SELECT TO authenticated
+  USING (true);
+
+DROP POLICY IF EXISTS "daily_menus_insert_staff" ON public.daily_menus;
+CREATE POLICY "daily_menus_insert_staff" ON public.daily_menus
+  FOR INSERT TO authenticated
+  WITH CHECK (public.current_user_role() IN ('admin', 'gestor', 'cocina'));
+
+DROP POLICY IF EXISTS "daily_menus_update_staff" ON public.daily_menus;
+CREATE POLICY "daily_menus_update_staff" ON public.daily_menus
+  FOR UPDATE TO authenticated
+  USING (public.current_user_role() IN ('admin', 'gestor', 'cocina'))
+  WITH CHECK (public.current_user_role() IN ('admin', 'gestor', 'cocina'));
+
+DROP POLICY IF EXISTS "daily_menus_delete_admin_gestor" ON public.daily_menus;
+CREATE POLICY "daily_menus_delete_admin_gestor" ON public.daily_menus
+  FOR DELETE TO authenticated
+  USING (public.current_user_role() IN ('admin', 'gestor'));
+
 -- Permisos de acceso para roles de Supabase (necesario para evitar 403 en PostgREST)
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;

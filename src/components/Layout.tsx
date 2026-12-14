@@ -10,7 +10,8 @@ import {
   X,
   User,
   Users,
-  ShieldCheck
+  ShieldCheck,
+  BookOpen
 } from 'lucide-react';
 
 interface LayoutProps {
@@ -36,6 +37,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
   const navItems = [
     { id: 'dashboard', label: 'Resumen', icon: <LayoutDashboard size={20} /> },
+    { id: 'daily-menu', label: 'Menú Diario', icon: <BookOpen size={20} /> },
     { id: 'items', label: 'Platos / Productos', icon: <Utensils size={20} /> },
     { id: 'audit', label: 'Informe Sanidad', icon: <ShieldCheck size={20} /> },
     { id: 'suppliers', label: 'Proveedores', icon: <Truck size={20} /> },
@@ -118,8 +120,12 @@ export const Layout: React.FC<LayoutProps> = ({
           </button>
           
           <div className="page-title">
-            <h2>Control de Alérgenos</h2>
-            <p>Plan de Gestión Interno del Hotel Guadiana</p>
+            <h2>{activeView === 'daily-menu' ? 'Menú Diario' : 'Control de Alérgenos'}</h2>
+            <p>
+              {activeView === 'daily-menu'
+                ? 'Carta bilingüe (ES / EN) e impresión en PDF · Hotel Guadiana & Cumbria Spa & Hotel'
+                : 'Plan de Gestión Interno del Hotel Guadiana'}
+            </p>
           </div>
           
           <div className="navbar-actions">
